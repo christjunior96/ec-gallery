@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import Lightbox from "../components/Lightbox";
 import styles from "./CategoryPage.module.css";
@@ -33,9 +34,12 @@ export default function GalleryClient({ images }: GalleryClientProps) {
                             whileHover={{ y: -5 }}
                         >
                             <div className={styles.imageWrapper}>
-                                <img
+                                <Image
                                     src={src}
-                                    alt={`Image ${idx + 1}`}
+                                    alt={`Gemälde ${idx + 1}`}
+                                    width={0}
+                                    height={0}
+                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                     className={styles.image}
                                 />
                                 <div className={styles.overlayText}>
