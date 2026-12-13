@@ -29,10 +29,10 @@ export default function GroupIndex({ entries }: { entries: GroupEntry[] }) {
     if (!list || !preview) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-    const moveX = gsap.quickTo(preview, "x", { duration: 0.7, ease: "power3" });
-    const moveY = gsap.quickTo(preview, "y", { duration: 0.7, ease: "power3" });
+    const moveX = gsap.quickTo(preview, "x", { duration: 0.3, ease: "power3" });
+    const moveY = gsap.quickTo(preview, "y", { duration: 0.3, ease: "power3" });
     const tilt = gsap.quickTo(preview, "rotation", {
-      duration: 0.9,
+      duration: 0.5,
       ease: "power3",
     });
 
@@ -81,7 +81,7 @@ export default function GroupIndex({ entries }: { entries: GroupEntry[] }) {
               <span className={`display ${styles.name}`}>{entry.name}</span>
               <span className={styles.line}>{entry.line}</span>
               <span className={`label ${styles.count}`}>
-                {entry.count} Werke
+                {entry.count} Werke <span aria-hidden>→</span>
               </span>
             </Link>
           </li>

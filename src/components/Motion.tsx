@@ -45,10 +45,10 @@ export default function Motion() {
           onSplit: (self) => {
             el.classList.add("is-in");
             return gsap.from(self.lines, {
-              yPercent: 115,
-              duration: 1.25,
+              yPercent: 110,
+              duration: 0.7,
               ease: "expo.out",
-              stagger: 0.09,
+              stagger: 0.05,
               delay,
             });
           },
@@ -64,7 +64,7 @@ export default function Motion() {
           reveal(entry.target as HTMLElement);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.01 }
+      { rootMargin: "0px 0px -4% 0px", threshold: 0.01 }
     );
     elements.forEach((el) => observer.observe(el));
 

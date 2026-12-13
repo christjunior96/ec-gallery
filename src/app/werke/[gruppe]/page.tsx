@@ -50,16 +50,16 @@ export default async function GroupPage({ params }: Props) {
       <header className={`wrap ${styles.header}`}>
         <p className={`label ${styles.crumbs}`} data-reveal="fade">
           <Link className="link" href="/#werke">
-            Alle Werkgruppen
+            <span aria-hidden>←</span> Alle Werkgruppen
           </Link>
           <span>
             Werkgruppe {pad(position + 1)} / {pad(groups.length)}
           </span>
         </p>
-        <h1 className={styles.title} data-reveal="lines" data-delay="0.1">
+        <h1 className={styles.title} data-reveal="lines">
           {group.name}
         </h1>
-        <div className={styles.intro} data-reveal="fade" data-delay="0.5">
+        <div className={styles.intro} data-reveal="fade" data-delay="0.15">
           <p>{group.line}</p>
           <p className="label">{items.length} Werke</p>
         </div>

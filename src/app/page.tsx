@@ -55,13 +55,8 @@ const chapters: Chapter[] = [
     mark: "Heute",
     heading: "Malerei, Mühle und Steingarten",
     text: "Heute lebt Erika Christ mit ihrem Mann in einem schönen alten Mühlenanwesen, dem sie neben der Malerei ihre ganze Kraft widmet. Seit 2006 legt sie dort einen ungewöhnlichen Steingarten an.",
-    image: {
-      src: "/erika.JPG",
-      alt: "Erika Christ mit Sonnenbrille im Garten",
-      width: 3918,
-      height: 5304,
-    },
-    caption: "Erika Christ",
+    image: painting("stillleben", 14),
+    caption: "Stillleben Nº 14",
   },
 ];
 
@@ -80,7 +75,7 @@ export default function Home() {
 
       <section className={`wrap ${styles.statement}`}>
         <p className={`label ${styles.kicker}`} data-reveal="fade">
-          Galerie Christ
+          Ihre Bilder
         </p>
         <p className={`display ${styles.statementText}`} data-reveal="lines">
           Sie malt, was sie umgibt: die letzten Frauen in Tracht, Fachwerk,

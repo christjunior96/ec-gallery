@@ -1,5 +1,4 @@
-/* Weiß mit "difference" ergibt auf hellem Grund dunkle,
-   auf dunklem Grund helle Schrift, ohne Hintergrundbalken. */
+/* Bleibt immer sichtbar, damit man jederzeit weiß, wo man ist und wie man zurückkommt */
 .nav {
   position: fixed;
   top: 0;
@@ -12,17 +11,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  color: #fff;
-  mix-blend-mode: difference;
-  transition: transform 0.6s var(--ease);
-}
-
-.hidden {
-  transform: translateY(-100%);
-}
-
-.nav:focus-within {
-  transform: none;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 
 .brand {
@@ -48,7 +41,7 @@
   padding-block: 0.75rem;
   background: linear-gradient(currentColor, currentColor) no-repeat 100% 80% /
     0 1px;
-  transition: background-size 0.5s var(--ease);
+  transition: background-size 0.25s var(--ease);
 }
 
 @media (hover: hover) {

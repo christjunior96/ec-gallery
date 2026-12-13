@@ -7,55 +7,76 @@ import styles from "./Hero.module.css";
 export default function Hero({ work }: { work: Work }) {
   return (
     <section className={`wrap ${styles.hero}`}>
-      <p className={`label ${styles.meta}`} data-reveal="fade" data-delay="0.9">
-        Ölgemälde und Zeichnungen
-      </p>
+      <div className={styles.text}>
+        <p className={`label ${styles.meta}`} data-reveal="fade">
+          Die Malerin
+        </p>
 
-      <figure className={styles.figure}>
-        <Link
-          href={workHref(work)}
-          className={styles.frame}
-          style={{ aspectRatio: `${work.width} / ${work.height}` }}
-          data-reveal="mask"
-          data-delay="0.2"
-          data-cursor="Ansehen"
-          aria-label={`${workLabel(work)} ansehen`}
-        >
-          <Image
-            src={work.file}
-            alt={workAlt(work)}
-            width={work.width}
-            height={work.height}
-            sizes="(max-width: 760px) 80vw, 42vw"
-            priority
-            className={styles.image}
-          />
-          <HeroCanvas className={styles.canvas} />
-        </Link>
-        <figcaption
-          className={`label ${styles.caption}`}
-          data-reveal="fade"
-          data-delay="1.1"
-        >
-          {workLabel(work)}
-        </figcaption>
-      </figure>
+        <h1 className={styles.title} data-reveal="lines">
+          Erika <em>Christ</em>
+        </h1>
 
-      <h1 className={styles.title} data-reveal="lines" data-delay="0.35">
-        Erika{" "}
-        <br />
-        Christ
-      </h1>
+        <p className={styles.intro} data-reveal="fade" data-delay="0.15">
+          Malerin aus Hessen, geboren 1943 in Appenrod. Sie malt in Öl: die
+          letzten Frauen in Marburger Tracht, Fachwerk und Federvieh, und
+          surreale Szenen aus dem Dorf. Ihre Bilder hängen in einer alten Mühle.
+        </p>
 
-      <p className={styles.intro} data-reveal="fade" data-delay="1">
-        Malerin aus Hessen. Trachten, Fachwerk und Federvieh, und Bilder, in
-        denen das Dorf zu träumen beginnt.
-      </p>
+        <div className={styles.actions} data-reveal="fade" data-delay="0.25">
+          <Link href="/#werke" className={styles.primary}>
+            <span>Werke ansehen</span>
+            <span aria-hidden>↓</span>
+          </Link>
+          <Link href="/#kuenstlerin" className="link">
+            Mehr über Erika Christ
+          </Link>
+        </div>
+      </div>
 
-      <p className={`label ${styles.scroll}`} data-reveal="fade" data-delay="1.3">
-        <span className={styles.scrollLine} aria-hidden />
-        Scrollen
-      </p>
+      <div className={styles.visual}>
+        <figure className={styles.portrait}>
+          <div className={styles.portraitFrame} data-reveal="mask">
+            <Image
+              src="/erika.JPG"
+              alt="Porträt von Erika Christ mit weißem Haar und blauer Sonnenbrille im Garten"
+              width={3918}
+              height={5304}
+              sizes="(max-width: 760px) 92vw, 36vw"
+              priority
+              className={styles.portraitImage}
+            />
+          </div>
+          <figcaption className={`label ${styles.caption}`}>
+            Erika Christ
+          </figcaption>
+        </figure>
+
+        <figure className={styles.painting}>
+          <Link
+            href={workHref(work)}
+            className={styles.paintingFrame}
+            style={{ aspectRatio: `${work.width} / ${work.height}` }}
+            data-reveal="mask"
+            data-delay="0.2"
+            data-cursor="Ansehen"
+            aria-label={`${workLabel(work)} ansehen`}
+          >
+            <Image
+              src={work.file}
+              alt={workAlt(work)}
+              width={work.width}
+              height={work.height}
+              sizes="(max-width: 760px) 46vw, 20vw"
+              priority
+              className={styles.paintingImage}
+            />
+            <HeroCanvas className={styles.canvas} />
+          </Link>
+          <figcaption className={`label ${styles.caption}`}>
+            {workLabel(work)}
+          </figcaption>
+        </figure>
+      </div>
     </section>
   );
 }

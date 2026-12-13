@@ -28,7 +28,7 @@
   position: absolute;
   inset: 0;
   clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.1s var(--ease-in-out);
+  transition: clip-path 0.6s var(--ease-in-out);
 }
 
 .slide.past,
@@ -40,8 +40,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.12);
-  transition: transform 1.6s var(--ease);
+  transform: scale(1.06);
+  transition: transform 0.8s var(--ease);
 }
 
 .current .slideImage {
@@ -60,16 +60,16 @@
 .list {
   grid-column: 7 / span 6;
   list-style: none;
-  padding-block: 18svh;
+  padding-block: 12svh;
 }
 
 .item {
-  min-height: 78svh;
+  min-height: 62svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  opacity: 0.28;
-  transition: opacity 0.8s ease;
+  opacity: 0.35;
+  transition: opacity 0.35s ease;
 }
 
 .itemActive {

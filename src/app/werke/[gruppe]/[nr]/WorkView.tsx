@@ -116,11 +116,29 @@ export default function WorkView({
       className={styles.page}
       style={{ "--tone": image.color, "--ratio": ratio } as CSSProperties}
     >
+      <div className={styles.top}>
+        <Link href={backHref} className={styles.back}>
+          <span aria-hidden>←</span> Alle {groupName}
+        </Link>
+        <span className={`label ${styles.position}`}>
+          {number} / {total}
+        </span>
+      </div>
+
       <div className={styles.stage}>
+        <Link
+          href={previousHref}
+          className={styles.arrow}
+          aria-label="Vorheriges Werk"
+          rel="prev"
+        >
+          <span aria-hidden>←</span>
+        </Link>
+
+        <div className={styles.frameWrap}>
         <ViewTransition name={transitionName} share="werk" default="none">
           <div
             className={`${styles.frame} ${zoomed ? styles.zoomed : ""}`}
-            data-cursor={zoomed ? "Zurück" : "Lupe"}
             role="button"
             tabIndex={0}
             aria-label={zoomed ? "Lupe schließen" : "Bild vergrößern"}
@@ -154,17 +172,23 @@ export default function WorkView({
             />
           </div>
         </ViewTransition>
+          <span className={styles.zoomBadge} aria-hidden>
+            {zoomed ? "− Verkleinern" : "+ Vergrößern"}
+          </span>
+        </div>
+
+        <Link
+          href={nextHref}
+          className={styles.arrow}
+          aria-label="Nächstes Werk"
+          rel="next"
+        >
+          <span aria-hidden>→</span>
+        </Link>
       </div>
 
       <aside className={styles.panel}>
-        <p className={`label ${styles.crumbs}`}>
-          <Link className="link" href={backHref}>
-            {groupName}
-          </Link>
-          <span>
-            {number} / {total}
-          </span>
-        </p>
+        <p className={`label ${styles.crumbs}`}>{groupName}</p>
 
         <h1 className={styles.title}>
           {title || (
@@ -192,12 +216,21 @@ export default function WorkView({
           <span aria-hidden>→</span>
         </a>
 
+        <p className={styles.hint}>
+          <span className={styles.hintMouse}>
+            Bild anklicken zum Vergrößern, mit den Pfeiltasten blättern.
+          </span>
+          <span className={styles.hintTouch}>
+            Bild antippen zum Vergrößern, wischen zum Blättern.
+          </span>
+        </p>
+
         <nav className={`label ${styles.pager}`} aria-label="Weitere Werke">
           <Link href={previousHref} rel="prev">
-            <span aria-hidden>←</span> Zurück
+            <span aria-hidden>←</span> Vorheriges
           </Link>
           <Link href={nextHref} rel="next">
-            Weiter <span aria-hidden>→</span>
+            Nächstes <span aria-hidden>→</span>
           </Link>
         </nav>
       </aside>

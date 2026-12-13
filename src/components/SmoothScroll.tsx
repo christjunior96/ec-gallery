@@ -14,7 +14,7 @@ export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const lenis = new Lenis({ anchors: true, lerp: 0.1 });
+    const lenis = new Lenis({ anchors: true, lerp: 0.2, wheelMultiplier: 1.1 });
     lenisRef.current = lenis;
     lenis.on("scroll", (instance: Lenis) => {
       scrollState.velocity = instance.velocity;

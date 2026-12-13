@@ -92,7 +92,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: scale 1.2s var(--ease);
+  transition: scale 0.5s var(--ease);
 }
 
 @media (hover: hover) {
@@ -114,13 +114,7 @@
     .item {
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-
-    .image {
-      animation: settle linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 45%;
+      animation-range: entry 0% entry 30%;
     }
   }
 }
@@ -128,13 +122,7 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(5rem);
-  }
-}
-
-@keyframes settle {
-  from {
-    transform: scale(1.14);
+    transform: translateY(2rem);
   }
 }
 
@@ -167,8 +155,8 @@
   line-height: 0.9;
   letter-spacing: -0.045em;
   transition:
-    transform 0.8s var(--ease),
-    font-variation-settings 0.8s var(--ease);
+    transform 0.35s var(--ease),
+    font-variation-settings 0.35s var(--ease);
 }
 
 .nextImage {

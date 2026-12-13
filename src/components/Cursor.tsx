@@ -5,8 +5,8 @@ import gsap from "gsap";
 import styles from "./Cursor.module.css";
 
 /**
- * Begleitender Mauszeiger, nur auf Geräten mit Maus.
- * Elemente mit data-cursor="Text" lassen ihn zu einem beschrifteten Kreis wachsen.
+ * Beschriftung am Mauszeiger, nur auf Geräten mit Maus: Über Elementen mit
+ * data-cursor="Text" erscheint ein Kreis, der sagt, was ein Klick bewirkt.
  */
 export default function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
@@ -19,8 +19,8 @@ export default function Cursor() {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const moveX = gsap.quickTo(el, "x", { duration: 0.45, ease: "power3" });
-    const moveY = gsap.quickTo(el, "y", { duration: 0.45, ease: "power3" });
+    const moveX = gsap.quickTo(el, "x", { duration: 0.18, ease: "power3" });
+    const moveY = gsap.quickTo(el, "y", { duration: 0.18, ease: "power3" });
 
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;

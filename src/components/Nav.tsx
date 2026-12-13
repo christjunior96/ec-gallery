@@ -1,28 +1,10 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/catalog";
 import styles from "./Nav.module.css";
 
 export default function Nav() {
-  const [hidden, setHidden] = useState(false);
-
-  // Beim Herunterscrollen ausblenden, beim Hochscrollen wieder zeigen
-  useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (Math.abs(y - last) < 6) return;
-      setHidden(y > last && y > 120);
-      last = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header className={`${styles.nav} ${hidden ? styles.hidden : ""}`}>
+    <header className={styles.nav}>
       <Link href="/" className={styles.brand}>
         Galerie Christ
       </Link>

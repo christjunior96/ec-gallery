@@ -20,7 +20,7 @@
 
 .section {
   padding-bottom: clamp(6rem, 14vw, 13rem);
-  scroll-margin-top: 2rem;
+  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
 }
 
 .sectionHead {
