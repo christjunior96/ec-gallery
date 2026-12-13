@@ -96,6 +96,18 @@
   text-align: right;
 }
 
+.captionLink {
+  color: var(--ink);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.2em;
+}
+
+@media (hover: hover) {
+  .captionLink:hover {
+    color: var(--red);
+  }
+}
+
 /* Das Gemälde hängt versetzt vor dem Foto */
 .painting {
   position: absolute;

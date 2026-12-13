@@ -1,106 +1,87 @@
-.index {
-  position: relative;
-}
-
 .list {
   list-style: none;
 }
 
 .row {
   display: grid;
-  grid-template-columns: 3rem minmax(0, auto) minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: 1.5rem;
-  padding-block: clamp(1rem, 1.8vw, 1.75rem);
+  grid-template-columns: clamp(6rem, 11vw, 11rem) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(1.5rem, 3vw, 3.5rem);
+  padding: clamp(0.9rem, 1.4vw, 1.4rem);
+  margin-inline: calc(clamp(0.9rem, 1.4vw, 1.4rem) * -1);
   border-top: 1px solid var(--line);
-  transition: opacity 0.25s ease;
+  transition: background-color 0.2s ease;
 }
 
 .list li:last-child .row {
   border-bottom: 1px solid var(--line);
 }
 
-.dimmed {
-  opacity: 0.3;
-}
-
-.number,
-.count {
-  color: var(--ink-soft);
-}
-
-.name {
-  font-size: clamp(2.75rem, 7.6vw, 8.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  transition:
-    transform 0.35s var(--ease),
-    font-variation-settings 0.35s var(--ease);
-}
-
-.line {
-  justify-self: end;
-  max-width: 19rem;
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-  text-align: right;
-  opacity: 0;
-  transform: translateX(-1rem);
-  transition:
-    opacity 0.25s ease,
-    transform 0.35s var(--ease);
-}
-
-@media (hover: hover) {
-  .row:hover .name,
-  .row:focus-visible .name {
-    transform: translateX(1.5rem);
-    font-variation-settings: "SOFT" 100, "WONK" 1;
-  }
-
-  .row:hover .line,
-  .row:focus-visible .line {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Mitlaufendes Vorschaubild */
-.preview {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 20;
-  width: clamp(14rem, 22vw, 22rem);
-  aspect-ratio: 4 / 5;
-  margin: -14% 0 0 2.5rem;
+.thumb {
+  display: block;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  pointer-events: none;
-  clip-path: inset(50% 50% 50% 50%);
-  transition: clip-path 0.3s var(--ease-in-out);
   background: var(--paper-deep);
 }
 
-.previewOn {
-  clip-path: inset(0);
-}
-
-.previewImage {
-  position: absolute;
-  inset: 0;
+.thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transform: scale(1.06);
-  transition:
-    opacity 0.2s ease,
-    transform 0.5s var(--ease);
+  transition: scale 0.4s var(--ease);
 }
 
-.previewCurrent {
-  opacity: 1;
-  transform: none;
+.text {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.name {
+  font-size: clamp(2.5rem, 5.6vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.line {
+  max-width: 30rem;
+  color: var(--ink-soft);
+}
+
+/* Sieht aus wie ein Knopf, damit klar ist: Hier geht es weiter */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.4rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    gap 0.25s var(--ease);
+}
+
+@media (hover: hover) {
+  .row:hover,
+  .row:focus-visible {
+    background: var(--paper-deep);
+  }
+
+  .row:hover .button,
+  .row:focus-visible .button {
+    background: var(--ink);
+    color: var(--paper);
+    gap: 1.4rem;
+  }
+
+  .row:hover .thumb img {
+    scale: 1.06;
+  }
 }
 
 .strip {
@@ -109,8 +90,7 @@
 
 /* Touch-Geräte und schmale Fenster: Wischstrecke statt Liste */
 @media (max-width: 760px), (hover: none) {
-  .list,
-  .preview {
+  .list {
     display: none;
   }
 
@@ -136,10 +116,13 @@
   }
 
   .card a {
-    display: block;
+    display: grid;
+    justify-items: start;
+    gap: 0.9rem;
   }
 
   .cardImage {
+    width: 100%;
     aspect-ratio: 4 / 5;
     overflow: hidden;
     background: var(--paper-deep);
@@ -151,17 +134,13 @@
     object-fit: cover;
   }
 
-  .cardMeta {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 0.8rem;
-    color: var(--ink-soft);
-  }
-
   .cardName {
-    display: block;
-    margin-top: 0.3rem;
     font-size: 2.25rem;
     line-height: 1;
+  }
+
+  .button {
+    background: var(--ink);
+    color: var(--paper);
   }
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { workAlt, workHref, workLabel, type Work } from "@/lib/catalog";
+import { workAlt, workHref, type Work } from "@/lib/catalog";
 import HeroCanvas from "./HeroCanvas";
 import styles from "./Hero.module.css";
 
@@ -59,7 +59,7 @@ export default function Hero({ work }: { work: Work }) {
             data-reveal="mask"
             data-delay="0.2"
             data-cursor="Ansehen"
-            aria-label={`${workLabel(work)} ansehen`}
+            aria-label="Dieses Gemälde ansehen"
           >
             <Image
               src={work.file}
@@ -72,8 +72,10 @@ export default function Hero({ work }: { work: Work }) {
             />
             <HeroCanvas className={styles.canvas} />
           </Link>
-          <figcaption className={`label ${styles.caption}`}>
-            {workLabel(work)}
+          <figcaption className={styles.caption}>
+            <Link href={workHref(work)} className={`label ${styles.captionLink}`}>
+              Bild ansehen <span aria-hidden>→</span>
+            </Link>
           </figcaption>
         </figure>
       </div>

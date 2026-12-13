@@ -64,8 +64,6 @@ export default async function WorkPage({ params }: Props) {
       }}
       transitionName={transitionName(work)}
       groupName={group.name}
-      number={pad(work.number)}
-      total={pad(siblings.length)}
       title={work.title}
       description={work.alt}
       details={details}

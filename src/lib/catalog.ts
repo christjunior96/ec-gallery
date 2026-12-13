@@ -36,19 +36,22 @@ export const getWork = (slug: string, number: number): Work | undefined =>
 export const workHref = (work: Work) =>
   `/werke/${work.group}/${pad(work.number)}`;
 
-/** Katalogbezeichnung, solange kein Titel hinterlegt ist: "Menschen Nº 07" */
+/**
+ * Bezeichnung eines Werks: der Titel, sonst die Bildbeschreibung. Die Nummer
+ * dient nur intern (Adresse, Reihenfolge) und wird nirgends angezeigt.
+ */
 export const workLabel = (work: Work) =>
-  work.title || `${getGroup(work.group)?.name ?? ""} Nº ${pad(work.number)}`;
+  work.title ||
+  work.alt ||
+  `Gemälde aus „${getGroup(work.group)?.name ?? ""}“`;
 
 export const workAlt = (work: Work) =>
-  work.alt
-    ? `${work.alt}. Gemälde von Erika Christ.`
-    : `${workLabel(work)}, Gemälde von Erika Christ.`;
+  `${work.alt || workLabel(work)}. Gemälde von Erika Christ.`;
 
 export const transitionName = (work: Work) =>
   `werk-${work.group}-${work.number}`;
 
 export const inquiryHref = (work: Work) =>
   `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    `Anfrage: ${workLabel(work)}`
+    `Anfrage: ${workLabel(work)} (${getGroup(work.group)?.name ?? ""})`
   )}`;

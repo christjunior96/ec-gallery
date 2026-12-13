@@ -17,8 +17,6 @@ type Props = {
   image: { src: string; alt: string; width: number; height: number; color: string };
   transitionName: string;
   groupName: string;
-  number: string;
-  total: string;
   title: string;
   description: string;
   details: { term: string; value: string }[];
@@ -34,8 +32,6 @@ export default function WorkView({
   image,
   transitionName,
   groupName,
-  number,
-  total,
   title,
   description,
   details,
@@ -120,9 +116,6 @@ export default function WorkView({
         <Link href={backHref} className={styles.back}>
           <span aria-hidden>←</span> Alle {groupName}
         </Link>
-        <span className={`label ${styles.position}`}>
-          {number} / {total}
-        </span>
       </div>
 
       <div className={styles.stage}>
@@ -190,15 +183,11 @@ export default function WorkView({
       <aside className={styles.panel}>
         <p className={`label ${styles.crumbs}`}>{groupName}</p>
 
-        <h1 className={styles.title}>
-          {title || (
-            <>
-              <span className={styles.no}>Nº</span> {number}
-            </>
-          )}
-        </h1>
+        <h1 className={styles.title}>{title || description}</h1>
 
-        {description && <p className={styles.description}>{description}</p>}
+        {title && description && (
+          <p className={styles.description}>{description}</p>
+        )}
 
         {details.length > 0 && (
           <dl className={styles.details}>
@@ -211,7 +200,16 @@ export default function WorkView({
           </dl>
         )}
 
-        <a className={styles.inquiry} href={inquiryHref}>
+        <a
+          className={styles.inquiry}
+          href={inquiryHref}
+          onClick={(event) => {
+            // Adresse der Seite mitschicken, damit klar ist, welches Bild gemeint ist
+            event.currentTarget.href = `${inquiryHref}&body=${encodeURIComponent(
+              `Guten Tag Frau Christ,\n\nich interessiere mich für dieses Bild:\n${window.location.href}\n\n`
+            )}`;
+          }}
+        >
           <span>Anfrage zu diesem Werk</span>
           <span aria-hidden>→</span>
         </a>

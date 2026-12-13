@@ -52,9 +52,6 @@ export default async function GroupPage({ params }: Props) {
           <Link className="link" href="/#werke">
             <span aria-hidden>←</span> Alle Werkgruppen
           </Link>
-          <span>
-            Werkgruppe {pad(position + 1)} / {pad(groups.length)}
-          </span>
         </p>
         <h1 className={styles.title} data-reveal="lines">
           {group.name}
@@ -76,7 +73,7 @@ export default async function GroupPage({ params }: Props) {
               <Link
                 href={workHref(work)}
                 data-cursor="Ansehen"
-                aria-label={`${workLabel(work)} ansehen`}
+                className={styles.link}
               >
                 <ViewTransition
                   name={transitionName(work)}
@@ -101,12 +98,16 @@ export default async function GroupPage({ params }: Props) {
                     />
                   </div>
                 </ViewTransition>
+                <span className={styles.caption}>
+                  <span>
+                    {workLabel(work)}
+                    {work.year && `, ${work.year}`}
+                  </span>
+                  <span className={styles.captionArrow} aria-hidden>
+                    →
+                  </span>
+                </span>
               </Link>
-              <p className={`label ${styles.caption}`}>
-                <span>Nº {pad(work.number)}</span>
-                {work.title && <span>{work.title}</span>}
-                {work.year && <span>{work.year}</span>}
-              </p>
             </li>
           ))}
         </ul>
@@ -118,7 +119,9 @@ export default async function GroupPage({ params }: Props) {
 
       <Link href={`/werke/${next.slug}`} className={`wrap ${styles.next}`}>
         <span className={`label ${styles.nextLabel}`}>Nächste Werkgruppe</span>
-        <span className={`display ${styles.nextName}`}>{next.name}</span>
+        <span className={`display ${styles.nextName}`}>
+          {next.name} <span aria-hidden>→</span>
+        </span>
         {nextCover && (
           <span className={styles.nextImage} aria-hidden>
             <Image

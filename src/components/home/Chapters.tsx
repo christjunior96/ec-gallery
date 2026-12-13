@@ -57,10 +57,6 @@ export default function Chapters({ chapters }: { chapters: Chapter[] }) {
           ))}
         </div>
         <p className={`label ${styles.stageCaption}`}>
-          <span>
-            {String(active + 1).padStart(2, "0")} /{" "}
-            {String(chapters.length).padStart(2, "0")}
-          </span>
           <span>{chapters[active].caption}</span>
         </p>
       </div>
