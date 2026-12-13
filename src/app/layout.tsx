@@ -1,38 +1,73 @@
-import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
+import { Fraunces, Instrument_Sans } from "next/font/google";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
+import Motion from "@/components/Motion";
+import Cursor from "@/components/Cursor";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-serif",
+const display = Fraunces({
+  variable: "--font-display",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz", "SOFT", "WONK"],
 });
 
-const inter = Inter({
+const sans = Instrument_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
 });
 
+// Auf Vercel die Produktionsadresse, damit Vorschaubilder beim Teilen stimmen
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "Galerie Christ | Ölgemälde von Erika Christ",
-  description: "Entdecken Sie die beeindruckende Welt der Ölgemälde von Erika Christ. Landschaften, Stillleben und mehr.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Galerie Christ | Gemälde von Erika Christ",
+    template: "%s | Galerie Christ",
+  },
+  description:
+    "Ölgemälde und Zeichnungen von Erika Christ: surreale Bilder, Marburger Trachten, hessische Landschaften, Stillleben, Tiere und Oldtimer.",
 };
 
-export const viewport = {
-  themeColor: "#5c4033",
+export const viewport: Viewport = {
+  themeColor: "#f3eee4",
 };
-
-import Navbar from "@/components/Navbar";
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="de" suppressHydrationWarning>
-      <body className={`${playfair.variable} ${inter.variable} antialiased`} suppressHydrationWarning>
-        <Navbar />
-        {children}
+    <html
+      lang="de"
+      className={`${display.variable} ${sans.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Animationen verstecken Inhalte nur, wenn JavaScript wirklich läuft */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
+      <body>
+        <a href="#inhalt" className="skip">
+          Zum Inhalt springen
+        </a>
+        <SmoothScroll />
+        <Motion />
+        <Cursor />
+        <Nav />
+        <ViewTransition>
+          <div id="inhalt">{children}</div>
+        </ViewTransition>
+        <Footer />
       </body>
     </html>
   );

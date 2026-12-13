@@ -1,0 +1,54 @@
+import worksData from "@/data/works.json";
+import { groups, type Group } from "@/data/groups";
+
+export type Work = {
+  group: string;
+  number: number;
+  file: string;
+  width: number;
+  height: number;
+  /** Hauptfarbe des Bilds, für Platzhalter und Hintergrundton */
+  color: string;
+  /** Bildbeschreibung für Screenreader und Suchmaschinen */
+  alt: string;
+  title: string;
+  year: string;
+  technique: string;
+  dimensions: string;
+  status: string;
+};
+
+export const works = worksData as Work[];
+
+export const CONTACT_EMAIL = "christeerika@icloud.com";
+
+export const pad = (n: number) => String(n).padStart(2, "0");
+
+export const getGroup = (slug: string): Group | undefined =>
+  groups.find((group) => group.slug === slug);
+
+export const worksOf = (slug: string): Work[] =>
+  works.filter((work) => work.group === slug);
+
+export const getWork = (slug: string, number: number): Work | undefined =>
+  works.find((work) => work.group === slug && work.number === number);
+
+export const workHref = (work: Work) =>
+  `/werke/${work.group}/${pad(work.number)}`;
+
+/** Katalogbezeichnung, solange kein Titel hinterlegt ist: "Menschen Nº 07" */
+export const workLabel = (work: Work) =>
+  work.title || `${getGroup(work.group)?.name ?? ""} Nº ${pad(work.number)}`;
+
+export const workAlt = (work: Work) =>
+  work.alt
+    ? `${work.alt}. Gemälde von Erika Christ.`
+    : `${workLabel(work)}, Gemälde von Erika Christ.`;
+
+export const transitionName = (work: Work) =>
+  `werk-${work.group}-${work.number}`;
+
+export const inquiryHref = (work: Work) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    `Anfrage: ${workLabel(work)}`
+  )}`;

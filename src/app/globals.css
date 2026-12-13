@@ -1,160 +1,221 @@
+@import "lenis/dist/lenis.css";
+
 :root {
-  /* Modern & Premium Color Palette */
-  --color-brand-primary: #5c4033; /* Darker, more premium brown */
-  --color-brand-secondary: #a67c52; /* Lighter warm brown */
-  --color-brand-accent: #8e9aaf; /* Sophisticated blue-gray */
-  
-  --color-bg-light: #faf9f6; /* Modern off-white */
-  --color-bg-card: #ffffff;
-  --color-bg-dark: #1a1a1a;
-  
-  --color-text-main: #2d2d2d;
-  --color-text-muted: #666666;
-  --color-text-light: #faf9f6;
-  
-  /* Typography Variables */
-  --font-serif: var(--font-serif), 'Playfair Display', serif;
-  --font-sans: var(--font-sans), 'Inter', sans-serif;
-  
-  --max-width: 1400px;
-  --border-radius-sm: 8px;
-  --border-radius-md: 16px;
-  --border-radius-lg: 24px;
-  
-  /* Modern Shadows */
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.1);
-  
-  /* Transitions */
-  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Farben aus den Gemälden: Leinen, Tusche, Trachtengrün, Hahnenrot */
+  --paper: #f3eee4;
+  --paper-deep: #e9e1d2;
+  --ink: #1e1a15;
+  --ink-soft: #62594d;
+  --line: rgba(30, 26, 21, 0.16);
+  --green: #1f3b31;
+  --green-soft: #8fae9f;
+  --red: #b5432a;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --nav-height: 4.5rem;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
-  /* clip statt hidden: verhindert zuverlässig horizontales Scrollen durch
-     transformierte Elemente (z.B. Framer-Motion-Einflug), auch auf iOS */
+  background: var(--paper);
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  max-width: 100vw;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
   overflow-x: clip;
-  font-family: var(--font-sans);
-  background-color: var(--color-bg-light);
-  color: var(--color-text-main);
-  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  padding-top: 70px;
 }
 
-h1, h2, h3, h4, .serif {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  color: var(--color-brand-primary);
-  line-height: 1.2;
+img {
+  display: block;
+  max-width: 100%;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: var(--transition-fast);
 }
 
-.container {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 2rem;
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
-.section {
-  padding: 8rem 0;
+::selection {
+  background: var(--red);
+  color: var(--paper);
 }
 
-@media (max-width: 768px) {
-  .section {
-    padding: 4rem 0;
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-variation-settings: "SOFT" 60, "WONK" 0;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.display em,
+h1 em,
+h2 em {
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  color: var(--red);
+}
+
+.wrap {
+  padding-inline: var(--gutter);
+}
+
+/* Kleine Versal-Zeile für Beschriftungen */
+.label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.link {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% /
+    100% 1px;
+  padding-bottom: 0.15em;
+  transition: background-size 0.5s var(--ease);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    background-size: 0 1px;
+    background-position: 100% 100%;
   }
-  .container {
-    padding: 0 1.5rem;
+}
+
+.skip {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* ---------- Enthüllungen ----------
+   Greifen nur, wenn JavaScript läuft (Klasse "js" am html-Element);
+   src/components/Motion.tsx setzt "is-in", sobald ein Element sichtbar wird. */
+
+.js [data-reveal="fade"] {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 1.1s var(--ease) var(--delay, 0s),
+    transform 1.3s var(--ease) var(--delay, 0s);
+}
+
+.js [data-reveal="fade"].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Bild wird wie hinter einem Vorhang von unten nach oben freigegeben.
+   Die Maske liegt auf dem Bild selbst, damit der Rahmen messbar bleibt. */
+.js [data-reveal="mask"] > * {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.16);
+  transition:
+    clip-path 1.5s var(--ease) var(--delay, 0s),
+    transform 2s var(--ease) var(--delay, 0s);
+}
+
+.js [data-reveal="mask"].is-in > * {
+  clip-path: inset(0);
+  transform: none;
+}
+
+/* Überschriften bauen sich zeilenweise auf (GSAP SplitText) */
+.js [data-reveal="lines"] {
+  visibility: hidden;
+}
+
+.js [data-reveal="lines"].is-in {
+  visibility: visible;
+}
+
+/* Platz für Umlaute und Unterlängen in den Zeilenmasken */
+.split-line-mask {
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+
+/* ---------- Seitenübergänge (View Transitions) ---------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease;
+}
+
+/* Vorschaubild wächst zum Werk und zurück */
+::view-transition-group(.werk) {
+  animation-duration: 0.75s;
+  animation-timing-function: var(--ease-in-out);
+  z-index: 10;
+}
+
+::view-transition-old(.werk),
+::view-transition-new(.werk) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    visibility: visible !important;
+    transition: none !important;
   }
-  body {
-    padding-top: 60px;
+
+  .js [data-reveal] > * {
+    clip-path: none !important;
+    transform: none !important;
   }
-}
 
-/* Glassmorphism Utilities */
-.glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.glass-dark {
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-bg-light);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-brand-secondary);
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-brand-primary);
-}
-
-/* Image Hover Effects */
-.img-hover-zoom {
-  overflow: hidden;
-}
-
-.img-hover-zoom img {
-  transition: transform var(--transition-slow);
-}
-
-.img-hover-zoom:hover img {
-  transform: scale(1.05);
-}
-
-/* Animated Underline for Links */
-.link-underline {
-  position: relative;
-  display: inline-block;
-}
-
-.link-underline::after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: -2px;
-  left: 0;
-  background-color: var(--color-brand-primary);
-  transition: width var(--transition-base);
-}
-
-.link-underline:hover::after {
-  width: 100%;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

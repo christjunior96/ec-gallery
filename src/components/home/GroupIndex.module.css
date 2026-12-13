@@ -1,0 +1,167 @@
+.index {
+  position: relative;
+}
+
+.list {
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, auto) minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1.5rem;
+  padding-block: clamp(1rem, 1.8vw, 1.75rem);
+  border-top: 1px solid var(--line);
+  transition: opacity 0.5s ease;
+}
+
+.list li:last-child .row {
+  border-bottom: 1px solid var(--line);
+}
+
+.dimmed {
+  opacity: 0.3;
+}
+
+.number,
+.count {
+  color: var(--ink-soft);
+}
+
+.name {
+  font-size: clamp(2.75rem, 7.6vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  transition:
+    transform 0.7s var(--ease),
+    font-variation-settings 0.7s var(--ease);
+}
+
+.line {
+  justify-self: end;
+  max-width: 19rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  text-align: right;
+  opacity: 0;
+  transform: translateX(-1rem);
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s var(--ease);
+}
+
+@media (hover: hover) {
+  .row:hover .name,
+  .row:focus-visible .name {
+    transform: translateX(1.5rem);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .row:hover .line,
+  .row:focus-visible .line {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mitlaufendes Vorschaubild */
+.preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: clamp(14rem, 22vw, 22rem);
+  aspect-ratio: 4 / 5;
+  margin: -14% 0 0 2.5rem;
+  overflow: hidden;
+  pointer-events: none;
+  clip-path: inset(50% 50% 50% 50%);
+  transition: clip-path 0.6s var(--ease-in-out);
+  background: var(--paper-deep);
+}
+
+.previewOn {
+  clip-path: inset(0);
+}
+
+.previewImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.15);
+  transition:
+    opacity 0.45s ease,
+    transform 1.1s var(--ease);
+}
+
+.previewCurrent {
+  opacity: 1;
+  transform: none;
+}
+
+.strip {
+  display: none;
+}
+
+/* Touch-Geräte und schmale Fenster: Wischstrecke statt Liste */
+@media (max-width: 760px), (hover: none) {
+  .list,
+  .preview {
+    display: none;
+  }
+
+  .strip {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    flex: 0 0 min(72vw, 21rem);
+    scroll-snap-align: start;
+  }
+
+  .card a {
+    display: block;
+  }
+
+  .cardImage {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--paper-deep);
+  }
+
+  .cardImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cardMeta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  .cardName {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 2.25rem;
+    line-height: 1;
+  }
+}

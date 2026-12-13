@@ -1,52 +1,61 @@
 .footer {
-  background-color: var(--color-bg-dark);
-  color: var(--color-text-light);
-  padding: 6rem 0;
-  margin-top: auto;
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: clamp(4rem, 9vw, 8rem) 2rem;
 }
 
-.footerGrid {
+.inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  gap: clamp(3rem, 7vw, 6rem);
 }
 
-.footerBrand h3 {
-  color: var(--color-brand-secondary);
-  font-size: 2rem;
-  margin-bottom: 1rem;
+.wordmark {
+  font-size: clamp(3.25rem, 14.5vw, 15rem);
+  line-height: 0.85;
+  white-space: nowrap;
 }
 
-.footerBrand p {
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 2rem;
+  font-size: 0.95rem;
+}
+
+.heading {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  color: var(--green-soft);
+  margin-bottom: 1.25rem;
+}
+
+.muted {
+  margin-top: 0.75rem;
+  max-width: 22rem;
   opacity: 0.6;
 }
 
-.footerImpressum h4 {
-  color: var(--color-text-light);
-  margin-bottom: 1.5rem;
-  font-size: 1.25rem;
+.list {
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
 }
 
-.footerImpressum p {
-  margin-bottom: 0.5rem;
-  opacity: 0.8;
+.address {
+  font-style: normal;
+  margin-bottom: 0.75rem;
 }
 
-.footerContact {
-  margin-top: 1.5rem;
+.copy {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(243, 238, 228, 0.18);
+  opacity: 0.6;
 }
 
-.footerContact a {
-  color: var(--color-brand-secondary);
-}
-
-.footerContact a:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 768px) {
-  .footerGrid {
+@media (max-width: 760px) {
+  .grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
   }
 }

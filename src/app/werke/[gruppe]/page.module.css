@@ -1,0 +1,223 @@
+.page {
+  padding-top: calc(var(--nav-height) + clamp(2rem, 6vw, 5rem));
+}
+
+.header {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 1.5rem;
+  margin-bottom: clamp(4rem, 10vw, 9rem);
+}
+
+.crumbs {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink-soft);
+}
+
+.title {
+  grid-column: 1 / -1;
+  font-size: clamp(3.5rem, 15vw, 16rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+
+.intro {
+  grid-column: 7 / span 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+}
+
+.intro p:first-child {
+  max-width: 26rem;
+}
+
+.intro p:last-child {
+  white-space: nowrap;
+}
+
+/* ---------- Hängung ----------
+   Zwölf Spalten, die Bilder wechseln in einem Fünfer-Rhythmus Breite,
+   Position und Höhe, wie an einer Galeriewand statt in einem Raster. */
+
+.hanging {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: clamp(5rem, 11vw, 11rem);
+  align-items: start;
+}
+
+.item {
+  scroll-margin-top: 16vh;
+}
+
+.item:nth-child(5n + 1) {
+  grid-column: 1 / span 5;
+}
+
+.item:nth-child(5n + 2) {
+  grid-column: 8 / span 4;
+  margin-top: clamp(4rem, 11vw, 11rem);
+}
+
+.item:nth-child(5n + 3) {
+  grid-column: 2 / span 4;
+}
+
+.item:nth-child(5n + 4) {
+  grid-column: 7 / span 6;
+  margin-top: clamp(3rem, 7vw, 7rem);
+}
+
+.item:nth-child(5n + 5) {
+  grid-column: 4 / span 6;
+}
+
+.frame {
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.2s var(--ease);
+}
+
+@media (hover: hover) {
+  .item a:hover .image {
+    scale: 1.04;
+  }
+}
+
+.caption {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* Bilder steigen beim Scrollen ins Blickfeld (reines CSS, an den Scroll gekoppelt) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .item {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .image {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(5rem);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.14);
+  }
+}
+
+.empty {
+  padding-block: 4rem 8rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Nächste Werkgruppe ---------- */
+
+.next {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 2rem;
+  row-gap: 1rem;
+  margin-top: clamp(7rem, 16vw, 15rem);
+  padding-block: clamp(3rem, 6vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+
+.nextLabel {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+}
+
+.nextName {
+  font-size: clamp(3rem, 11vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  transition:
+    transform 0.8s var(--ease),
+    font-variation-settings 0.8s var(--ease);
+}
+
+.nextImage {
+  display: block;
+  width: clamp(6rem, 15vw, 15rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.nextImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.2s var(--ease);
+}
+
+@media (hover: hover) {
+  .next:hover .nextName {
+    transform: translateX(1.5rem);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .next:hover .nextImage img {
+    scale: 1.08;
+  }
+}
+
+@media (max-width: 760px) {
+  .intro {
+    grid-column: 1 / -1;
+  }
+
+  .hanging {
+    display: flex;
+    flex-direction: column;
+    row-gap: 4.5rem;
+  }
+
+  .item:nth-child(n) {
+    margin-top: 0;
+    width: 100%;
+  }
+
+  .item:nth-child(3n + 2) {
+    width: 80%;
+    align-self: flex-end;
+  }
+
+  .item:nth-child(3n + 3) {
+    width: 86%;
+  }
+}
