@@ -48,6 +48,28 @@ export const workLabel = (work: Work) =>
 export const workAlt = (work: Work) =>
   `${work.alt || workLabel(work)}. Gemälde von Erika Christ.`;
 
+/** Vorschaubild fürs Teilen (Open Graph) */
+export const shareImage = (work: Work) => ({
+  images: [
+    {
+      url: work.file,
+      width: work.width,
+      height: work.height,
+      alt: workAlt(work),
+    },
+  ],
+});
+
+/** Gemeinsame Open-Graph-Angaben; Unterseiten ersetzen sonst den ganzen Block */
+export const openGraph = (path: string, title: string, work?: Work) => ({
+  type: "website" as const,
+  locale: "de_DE",
+  siteName: "Galerie Christ",
+  url: path,
+  title,
+  ...(work ? shareImage(work) : {}),
+});
+
 export const transitionName = (work: Work) =>
   `werk-${work.group}-${work.number}`;
 

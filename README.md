@@ -27,3 +27,10 @@ Der Katalog dazu steht in `src/data/works.json`.
 
 Die Nummer eines Werks ist Teil seiner Adresse (`/werke/menschen/07`) und bleibt stabil,
 auch wenn später Bilder dazukommen.
+
+## Suchmaschinen und KI-Agenten
+
+- `/sitemap.xml`, `/robots.txt` und `/llms.txt` werden beim Build aus dem Werkkatalog erzeugt.
+- Jede Seite trägt strukturierte Daten (schema.org: Person, VisualArtwork, CollectionPage, BreadcrumbList), siehe `src/lib/schema.ts`.
+- Titel, Beschreibung und Alt-Text eines Bilds kommen aus `title` und `alt` in `src/data/works.json`.
+- Die Adresse der Seite kommt auf Vercel automatisch aus der Produktionsdomain. Für eine abweichende Domain `NEXT_PUBLIC_SITE_URL` setzen.

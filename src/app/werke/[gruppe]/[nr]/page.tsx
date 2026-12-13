@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   getGroup,
+  openGraph,
   getWork,
   inquiryHref,
   pad,
@@ -13,6 +14,8 @@ import {
   worksOf,
 } from "@/lib/catalog";
 import WorkView from "./WorkView";
+import JsonLd from "@/components/JsonLd";
+import { workSchema } from "@/lib/schema";
 
 type Props = { params: Promise<{ gruppe: string; nr: string }> };
 
@@ -26,12 +29,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { gruppe, nr } = await params;
   const work = getWork(gruppe, Number(nr));
   if (!work) return {};
+  const group = getGroup(gruppe);
+  const title = `${workLabel(work)} von Erika Christ`;
+  const facts = [work.year, work.technique, work.dimensions].filter(Boolean);
   return {
-    title: `${workLabel(work)} von Erika Christ`,
-    description: workAlt(work),
-    openGraph: {
-      images: [{ url: work.file, width: work.width, height: work.height }],
-    },
+    title,
+    description: `${workAlt(work)} Aus der Werkgruppe „${group?.name ?? ""}“${
+      facts.length ? `, ${facts.join(", ")}` : ""
+    }.`,
+    alternates: { canonical: workHref(work) },
+    openGraph: openGraph(workHref(work), title, work),
   };
 }
 
@@ -54,7 +61,9 @@ export default async function WorkPage({ params }: Props) {
   ].filter((detail) => detail.value);
 
   return (
-    <WorkView
+    <>
+      <JsonLd data={workSchema(work, group)} />
+      <WorkView
       image={{
         src: work.file,
         alt: workAlt(work),
@@ -71,6 +80,7 @@ export default async function WorkPage({ params }: Props) {
       previousHref={workHref(previous)}
       nextHref={workHref(next)}
       inquiryHref={inquiryHref(work)}
-    />
+      />
+    </>
   );
 }

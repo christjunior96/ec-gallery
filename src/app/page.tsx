@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
 import { groups } from "@/data/groups";
 import { getWork, workAlt, worksOf, type Work } from "@/lib/catalog";
 import Hero from "@/components/home/Hero";
 import Chapters, { type Chapter } from "@/components/home/Chapters";
 import GroupIndex, { type GroupEntry } from "@/components/home/GroupIndex";
 import Visit from "@/components/home/Visit";
+import JsonLd from "@/components/JsonLd";
+import { homeSchema } from "@/lib/schema";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const must = (slug: string, number: number): Work => {
   const work = getWork(slug, number) ?? worksOf(slug)[0];
@@ -71,6 +78,7 @@ const entries: GroupEntry[] = groups.map((group) => ({
 export default function Home() {
   return (
     <main>
+      <JsonLd data={homeSchema()} />
       <Hero work={must("surreale-kunst", 1)} />
 
       <section className={`wrap ${styles.statement}`}>

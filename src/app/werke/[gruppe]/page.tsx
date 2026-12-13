@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { groups } from "@/data/groups";
 import {
   getGroup,
+  openGraph,
   pad,
   transitionName,
   workAlt,
@@ -13,6 +14,8 @@ import {
   workLabel,
   worksOf,
 } from "@/lib/catalog";
+import JsonLd from "@/components/JsonLd";
+import { groupSchema } from "@/lib/schema";
 import styles from "./page.module.css";
 
 type Props = { params: Promise<{ gruppe: string }> };
@@ -27,9 +30,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { gruppe } = await params;
   const group = getGroup(gruppe);
   if (!group) return {};
+  const title = `${group.name} von Erika Christ`;
+  const cover =
+    worksOf(group.slug).find((work) => work.number === group.cover) ??
+    worksOf(group.slug)[0];
+  const path = `/werke/${group.slug}`;
   return {
-    title: group.name,
-    description: `${group.name} von Erika Christ. ${group.line}`,
+    title,
+    description: `${worksOf(group.slug).length} Bilder der Werkgruppe „${group.name}“ von Erika Christ. ${group.line}`,
+    alternates: { canonical: path },
+    openGraph: openGraph(path, title, cover),
   };
 }
 
@@ -47,6 +57,7 @@ export default async function GroupPage({ params }: Props) {
 
   return (
     <main className={styles.page}>
+      <JsonLd data={groupSchema(group)} />
       <header className={`wrap ${styles.header}`}>
         <p className={`label ${styles.crumbs}`} data-reveal="fade">
           <Link className="link" href="/#werke">

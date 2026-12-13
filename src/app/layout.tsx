@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import Motion from "@/components/Motion";
 import Cursor from "@/components/Cursor";
+import { shareImage, works } from "@/lib/catalog";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const display = Fraunces({
@@ -20,19 +22,28 @@ const sans = Instrument_Sans({
   subsets: ["latin"],
 });
 
-// Auf Vercel die Produktionsadresse, damit Vorschaubilder beim Teilen stimmen
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  authors: [{ name: "Erika Christ" }],
+  creator: "Erika Christ",
+  openGraph: {
+    type: "website",
+    locale: "de_DE",
+    siteName: SITE_NAME,
+    ...shareImage(works[0]),
+  },
+  twitter: { card: "summary_large_image" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { "max-image-preview": "large", "max-snippet": -1 },
+  },
   title: {
     default: "Galerie Christ | Gemälde von Erika Christ",
     template: "%s | Galerie Christ",
   },
-  description:
-    "Ölgemälde und Zeichnungen von Erika Christ: surreale Bilder, Marburger Trachten, hessische Landschaften, Stillleben, Tiere und Oldtimer.",
+  description: SITE_DESCRIPTION,
 };
 
 export const viewport: Viewport = {
