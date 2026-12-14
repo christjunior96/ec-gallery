@@ -8,7 +8,7 @@
   /* Rechts unter dem Zeiger, damit der eigentliche Mauszeiger sichtbar bleibt */
   margin: 1rem 0 0 1rem;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--accent);
   color: var(--paper);
   display: grid;
   place-items: center;

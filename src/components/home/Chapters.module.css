@@ -80,7 +80,7 @@
   font-size: clamp(4rem, 11vw, 11rem);
   line-height: 0.85;
   letter-spacing: -0.05em;
-  color: var(--green);
+  color: var(--deep);
   margin-bottom: 0.25em;
 }
 

@@ -61,7 +61,7 @@
 
 @media (hover: hover) {
   .primary:hover {
-    background: var(--red);
+    background: var(--accent);
     gap: 1.75rem;
   }
 }
@@ -104,7 +104,7 @@
 
 @media (hover: hover) {
   .captionLink:hover {
-    color: var(--red);
+    color: var(--accent);
   }
 }
 
@@ -120,7 +120,7 @@
   position: relative;
   display: block;
   overflow: hidden;
-  box-shadow: 0 1.75rem 3rem -1.5rem rgba(30, 26, 21, 0.5);
+  box-shadow: 0 1.75rem 3rem -1.5rem rgba(18, 26, 36, 0.5);
 }
 
 .paintingImage {

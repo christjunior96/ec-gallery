@@ -1,15 +1,15 @@
 @import "lenis/dist/lenis.css";
 
 :root {
-  /* Farben aus den Gemälden: Leinen, Tusche, Trachtengrün, Hahnenrot */
-  --paper: #f3eee4;
-  --paper-deep: #e9e1d2;
-  --ink: #1e1a15;
-  --ink-soft: #62594d;
-  --line: rgba(30, 26, 21, 0.16);
-  --green: #1f3b31;
-  --green-soft: #8fae9f;
-  --red: #b5432a;
+  /* Farben: kühles Galerieweiß, Tinte, das Blau der Trachtenschürzen */
+  --paper: #f7f8f6;
+  --paper-deep: #e7ebea;
+  --ink: #121a24;
+  --ink-soft: #55606c;
+  --line: rgba(18, 26, 36, 0.15);
+  --deep: #16294a;
+  --deep-soft: #9db4d6;
+  --accent: #1d4fb0;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
@@ -62,12 +62,12 @@ button {
 }
 
 ::selection {
-  background: var(--red);
+  background: var(--accent);
   color: var(--paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--red);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -87,7 +87,7 @@ h1 em,
 h2 em {
   font-style: italic;
   font-variation-settings: "SOFT" 100, "WONK" 1;
-  color: var(--red);
+  color: var(--accent);
 }
 
 .wrap {

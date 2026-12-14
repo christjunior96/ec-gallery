@@ -27,7 +27,7 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   line-height: 1.6;
-  color: var(--green-soft);
+  color: var(--deep-soft);
   margin-bottom: 1.25rem;
 }
 
@@ -50,7 +50,7 @@
 
 .copy {
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(243, 238, 228, 0.18);
+  border-top: 1px solid rgba(247, 248, 246, 0.18);
   opacity: 0.6;
 }
 
