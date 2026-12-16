@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { groups } from "@/data/groups";
-import { getWork, workAlt, worksOf, type Work } from "@/lib/catalog";
+import { getWork, randomWork, workAlt, worksOf, type Work } from "@/lib/catalog";
 import Hero from "@/components/home/Hero";
 import Chapters, { type Chapter } from "@/components/home/Chapters";
 import GroupIndex, { type GroupEntry } from "@/components/home/GroupIndex";
@@ -75,11 +76,14 @@ const entries: GroupEntry[] = groups.map((group) => ({
   cover: painting(group.slug, group.cover),
 }));
 
-export default function Home() {
+export default async function Home() {
+  // Erst bei der Anfrage rendern, damit jeder Aufruf ein anderes Gemälde zeigt
+  await connection();
+
   return (
     <main>
       <JsonLd data={homeSchema()} />
-      <Hero work={must("surreale-kunst", 1)} />
+      <Hero work={randomWork()} />
 
       <section className={`wrap ${styles.statement}`}>
         <p className={`label ${styles.kicker}`} data-reveal="fade">

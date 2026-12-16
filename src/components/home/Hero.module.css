@@ -97,6 +97,7 @@
 }
 
 .captionLink {
+  white-space: nowrap;
   color: var(--ink);
   border-bottom: 1px solid currentColor;
   padding-bottom: 0.2em;
@@ -108,12 +109,13 @@
   }
 }
 
-/* Das Gemälde hängt versetzt vor dem Foto */
+/* Das Gemälde hängt versetzt vor dem Foto. Es wechselt bei jedem Aufruf: Der
+   Versatz endet vor der Textspalte, damit auch Hochformate nichts verdecken. */
 .painting {
   position: absolute;
-  left: -34%;
+  left: -26%;
   bottom: 2.5rem;
-  width: 52%;
+  width: 46%;
 }
 
 .paintingFrame {
@@ -165,7 +167,7 @@
   }
 
   .painting {
-    left: -45%;
+    left: -36%;
   }
 }
 

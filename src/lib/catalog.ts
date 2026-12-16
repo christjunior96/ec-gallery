@@ -33,6 +33,9 @@ export const worksOf = (slug: string): Work[] =>
 export const getWork = (slug: string, number: number): Work | undefined =>
   works.find((work) => work.group === slug && work.number === number);
 
+export const randomWork = (): Work =>
+  works[Math.floor(Math.random() * works.length)];
+
 export const workHref = (work: Work) =>
   `/werke/${work.group}/${pad(work.number)}`;
 

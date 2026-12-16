@@ -70,11 +70,11 @@ export default function Hero({ work }: { work: Work }) {
               priority
               className={styles.paintingImage}
             />
-            <HeroCanvas className={styles.canvas} />
+            <HeroCanvas key={work.file} className={styles.canvas} />
           </Link>
           <figcaption className={styles.caption}>
             <Link href={workHref(work)} className={`label ${styles.captionLink}`}>
-              Bild ansehen <span aria-hidden>→</span>
+              Ansehen <span aria-hidden>→</span>
             </Link>
           </figcaption>
         </figure>
