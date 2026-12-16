@@ -72,8 +72,3 @@ export const openGraph = (path: string, title: string, work?: Work) => ({
 
 export const transitionName = (work: Work) =>
   `werk-${work.group}-${work.number}`;
-
-export const inquiryHref = (work: Work) =>
-  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    `Anfrage: ${workLabel(work)} (${getGroup(work.group)?.name ?? ""})`
-  )}`;

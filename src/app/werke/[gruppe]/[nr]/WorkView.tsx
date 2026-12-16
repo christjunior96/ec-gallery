@@ -23,7 +23,6 @@ type Props = {
   backHref: string;
   previousHref: string;
   nextHref: string;
-  inquiryHref: string;
 };
 
 const ZOOM = 2.4;
@@ -38,7 +37,6 @@ export default function WorkView({
   backHref,
   previousHref,
   nextHref,
-  inquiryHref,
 }: Props) {
   const router = useRouter();
   const [zoomed, setZoomed] = useState(false);
@@ -199,20 +197,6 @@ export default function WorkView({
             ))}
           </dl>
         )}
-
-        <a
-          className={styles.inquiry}
-          href={inquiryHref}
-          onClick={(event) => {
-            // Adresse der Seite mitschicken, damit klar ist, welches Bild gemeint ist
-            event.currentTarget.href = `${inquiryHref}&body=${encodeURIComponent(
-              `Guten Tag Frau Christ,\n\nich interessiere mich für dieses Bild:\n${window.location.href}\n\n`
-            )}`;
-          }}
-        >
-          <span>Anfrage zu diesem Werk</span>
-          <span aria-hidden>→</span>
-        </a>
 
         <p className={styles.hint}>
           <span className={styles.hintMouse}>

@@ -4,7 +4,6 @@ import {
   getGroup,
   openGraph,
   getWork,
-  inquiryHref,
   pad,
   transitionName,
   workAlt,
@@ -79,7 +78,6 @@ export default async function WorkPage({ params }: Props) {
       backHref={`/werke/${group.slug}#werk-${pad(work.number)}`}
       previousHref={workHref(previous)}
       nextHref={workHref(next)}
-      inquiryHref={inquiryHref(work)}
       />
     </>
   );
